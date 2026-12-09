@@ -1,6 +1,26 @@
 The NEWS file for the Rivendell package.
 
 -------------------------------------------------------------------------------
+v4.5.1 -- 9 December 2026
+
+Changes:
+   Configuration Notifications. RDAdmin and RDLogManager now send a
+   notification through ripcd(8) when groups, services, scheduler codes,
+   hosts, system-wide settings, events, clocks and grids change, as
+   RDLibrary and RDLogEdit already do for carts and logs, so other
+   programs can follow those changes as they are made. See the
+   Notification Protocol document for the new types.
+
+   Various bug fixes. See the ChangeLog.
+
+Database Update:
+   This version of Rivendell uses database schema version 378, and will
+   automatically upgrade any earlier versions. To see the current schema
+   version prior to upgrade, do 'sudo rddbmgr'.
+
+   Be sure to run 'rddbmgr --modify' (as root) immediately after upgrading
+   to allow any necessary changes to the database schema to be applied.
+-------------------------------------------------------------------------------
 v4.5.0 -- 23 November 2026
 
 Changes:

@@ -20,6 +20,7 @@
 
 #include <QMessageBox>
 
+#include <rdapplication.h>
 #include <rdescape_string.h>
 
 #include "add_clock.h"
@@ -235,6 +236,8 @@ void ListClocks::addData()
     sql=QString("delete from `CLOCKS` where ")+
       "`NAME`='"+RDEscapeString(clockname)+"'";
     RDSqlQuery::apply(sql);
+    rda->ripc()->sendNotification(RDNotification::ClockType,
+				  RDNotification::DeleteAction,clockname);
   }
   else {
     if(edit_filter_box->currentIndex()==0) {
@@ -265,6 +268,8 @@ void ListClocks::addData()
 	"`SERVICE_NAME`='"+RDEscapeString(edit_filter_box->currentText())+"'";
       RDSqlQuery::apply(sql);
     }
+    rda->ripc()->sendNotification(RDNotification::ClockType,
+				  RDNotification::AddAction,clockname);
     QModelIndex row=edit_clocks_model->addClock(clockname);
     if(row.isValid()) {
       edit_clocks_view->selectRow(row.row());
@@ -324,8 +329,11 @@ void ListClocks::deleteData()
       return;
     }
   }
-  DeleteClock(edit_clocks_model->clockName(rows.first()));
+  QString clockname=edit_clocks_model->clockName(rows.first());
+  DeleteClock(clockname);
   edit_clocks_model->removeClock(rows.first());
+  rda->ripc()->sendNotification(RDNotification::ClockType,
+				RDNotification::DeleteAction,clockname);
 }
 
 
@@ -392,6 +400,13 @@ void ListClocks::renameData()
     "`NAME`='"+RDEscapeString(new_name)+"' where "+
     "`NAME`='"+RDEscapeString(edit_clocks_model->clockName(rows.first()))+"'";
   RDSqlQuery::apply(sql);
+
+  if(new_name!=old_name) {
+    rda->ripc()->sendNotification(RDNotification::ClockType,
+				  RDNotification::DeleteAction,old_name);
+    rda->ripc()->sendNotification(RDNotification::ClockType,
+				  RDNotification::AddAction,new_name);
+  }
 
   edit_clocks_model->removeClock(old_name);
   QModelIndex row=edit_clocks_model->addClock(new_name);

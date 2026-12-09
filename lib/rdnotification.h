@@ -29,7 +29,9 @@ class RDNotification
  public:
   enum Type {NullType=0,CartType=1,LogType=2,PypadType=3,DropboxType=4,
 	     CatchEventType=5,FeedItemType=6,FeedType=7,
-	     PanelButtonType=8,ExtendedPanelButtonType=9,LastType=10};
+	     PanelButtonType=8,ExtendedPanelButtonType=9,GroupType=10,
+	     ServiceType=11,SchedCodeType=12,EventType=13,ClockType=14,
+	     GridType=15,StationType=16,SystemType=17,LastType=18};
   enum Action {NoAction=0,AddAction=1,DeleteAction=2,ModifyAction=3,
 	       LastAction=4};
   RDNotification(Type type,Action action,const QVariant &id);

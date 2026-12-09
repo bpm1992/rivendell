@@ -117,6 +117,8 @@ void ListSvcs::addData()
 
   AddSvc *d=new AddSvc(&svcname,this);
   if(d->exec()) {
+    rda->ripc()->sendNotification(RDNotification::ServiceType,
+				  RDNotification::AddAction,svcname);
     QModelIndex index=list_services_model->addService(svcname);
     list_services_view->selectRow(index.row());
   }
@@ -136,6 +138,13 @@ void ListSvcs::editData()
     list_services_model->refresh(rows.first());
   }
   delete d;
+
+  //
+  // The service's sub-dialogs save on their own, so notify even on Cancel
+  //
+  rda->ripc()->sendNotification(RDNotification::ServiceType,
+				RDNotification::ModifyAction,
+				list_services_model->serviceName(rows.first()));
 }
 
 
@@ -174,6 +183,8 @@ void ListSvcs::deleteData()
   svc->remove();
   delete svc;
   list_services_model->removeService(svcname);
+  rda->ripc()->sendNotification(RDNotification::ServiceType,
+				RDNotification::DeleteAction,svcname);
 }
 
 

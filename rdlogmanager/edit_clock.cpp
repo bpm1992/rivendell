@@ -22,6 +22,7 @@
 #include <QMessageBox>
 #include <QPainter>
 
+#include <rdapplication.h>
 #include <rdconf.h>
 #include <rdescape_string.h>
 
@@ -384,6 +385,8 @@ void EditClock::svcData()
   EditPerms *dialog=new EditPerms(edit_name,EditPerms::ObjectClock,this);
   dialog->exec();
   delete dialog;
+  rda->ripc()->sendNotification(RDNotification::ClockType,
+				RDNotification::ModifyAction,edit_name);
 }
 
 
@@ -435,8 +438,12 @@ void EditClock::saveAsData()
   edit_clocks_model->setRulesModified(false);
   edit_new_clocks->push_back(clockname);
   CopyClockPerms(old_name,clockname);
+  rda->ripc()->sendNotification(RDNotification::ClockType,
+				RDNotification::AddAction,clockname);
   if(edit_new_clock) {
     AbandonClock(old_name);
+    rda->ripc()->sendNotification(RDNotification::ClockType,
+				  RDNotification::DeleteAction,old_name);
   }
   edit_clockname_label->setText(clockname);
   UpdateClock();
@@ -586,6 +593,9 @@ void EditClock::Save()
     edit_clocks_model->setRulesModified(false);
   }
   edit_modified=false;
+  rda->ripc()->sendNotification(RDNotification::ClockType,
+				RDNotification::ModifyAction,
+				edit_clocks_model->clockName());
 }
 
 

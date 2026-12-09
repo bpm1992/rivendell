@@ -22,6 +22,7 @@
 #include <QPainter>
 #include <QSignalMapper>
 
+#include <rdapplication.h>
 #include <rdescape_string.h>
 
 #include "edit_clock.h"
@@ -156,6 +157,8 @@ void EditGrid::hourButtonData(int id)
     QString::asprintf("(`HOUR`=%d)",id);
   RDSqlQuery *q=new RDSqlQuery(sql);
   delete q;
+  rda->ripc()->sendNotification(RDNotification::GridType,
+				RDNotification::ModifyAction,edit_servicename);
   LabelButton(dayofweek,hour,clockname);
 }
 
@@ -181,6 +184,9 @@ void EditGrid::allHourButtonData()
       int hour=id-24*(dayofweek-1);
       LabelButton(dayofweek,hour,clockname);
     }
+    rda->ripc()->sendNotification(RDNotification::GridType,
+				  RDNotification::ModifyAction,
+				  edit_servicename);
   }
 }
 
@@ -241,6 +247,8 @@ void EditGrid::clearHourData()
     QString::asprintf("(HOUR=%d)",(dayofweek-1)*24+hour);
   RDSqlQuery *q=new RDSqlQuery(sql);
   delete q;
+  rda->ripc()->sendNotification(RDNotification::GridType,
+				RDNotification::ModifyAction,edit_servicename);
   LabelButton(dayofweek,hour,"");
 }
 

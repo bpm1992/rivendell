@@ -25312,3 +25312,18 @@
 	the input was heard on the passthrough's output. Only an input
 	connected to caed(8)'s own output of the same number does so now.
 	* Incremented the package version to 4.5.0.
+2026-12-09 Brian McGlynn <bmcglynn@geneseemedia.net>
+	* Added 'GROUP', 'SERVICE', 'SCHED_CODE', 'EVENT', 'CLOCK', 'GRID',
+	'STATION' and 'SYSTEM' notification types. The id of each, except
+	'SYSTEM' (always 0), is the object's name, percent-encoded, as such
+	names may contain spaces.
+	* rdadmin(1): sends a notification when a group, service, scheduler
+	code or host is added, edited or deleted, a group is renamed or
+	merged, and when the System-Wide Settings dialog closes. The Edit
+	Service and Edit Host dialogs notify whenever they close, as their
+	sub-dialogs save on their own.
+	* rdlogmanager(1): sends a notification when an event or clock is
+	added, saved, saved as, renamed or deleted or its services are
+	changed, and when an hour of a grid is changed.
+	* Documented the new notification types in 'docs/apis/notification.xml'.
+	* Incremented the package version to 4.5.1.

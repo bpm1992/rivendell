@@ -22,6 +22,7 @@
 #include <QMessageBox>
 #include <QPainter>
 
+#include <rdapplication.h>
 #include <rdcartfilter.h>
 #include <rdcart_search_text.h>
 #include <rdconf.h>
@@ -251,8 +252,12 @@ void EditEvent::saveAsData()
     Save();
     event_new_events->push_back(event_name);
     CopyEventPerms(old_name,event_name);
+    rda->ripc()->sendNotification(RDNotification::EventType,
+				  RDNotification::AddAction,event_name);
     if(event_new_event) {
       AbandonEvent(old_name);
+      rda->ripc()->sendNotification(RDNotification::EventType,
+				    RDNotification::DeleteAction,old_name);
     }
     setWindowTitle("RDLogManager - "+tr("Editing Event")+" - "+
 		   event_event->name());
@@ -275,8 +280,12 @@ void EditEvent::saveAsData()
     q=new RDSqlQuery(sql);
     delete q;
     CopyEventPerms(old_name,event_name);
+    rda->ripc()->sendNotification(RDNotification::EventType,
+				  RDNotification::ModifyAction,event_name);
     if(event_new_event) {
       AbandonEvent(old_name);
+      rda->ripc()->sendNotification(RDNotification::EventType,
+				    RDNotification::DeleteAction,old_name);
     }
     str=QString(tr("Edit Event"));
     setWindowTitle("RDLogManager - "+tr("Edit Event")+" - "+
@@ -290,6 +299,8 @@ void EditEvent::svcData()
   EditPerms *dialog=new EditPerms(event_name,EditPerms::ObjectEvent,this);
   dialog->exec();
   delete dialog;
+  rda->ripc()->sendNotification(RDNotification::EventType,
+				RDNotification::ModifyAction,event_name);
 }
 
 
@@ -383,6 +394,8 @@ void EditEvent::Save()
   event_widget->save(event_event);
   event_event->setRemarks(event_remarks_edit->toPlainText());
   event_event->setColor(event_color);
+  rda->ripc()->sendNotification(RDNotification::EventType,
+				RDNotification::ModifyAction,event_name);
 
   event_saved=true;
 }

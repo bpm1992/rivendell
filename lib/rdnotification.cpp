@@ -19,6 +19,7 @@
 //
 
 #include <QStringList>
+#include <QUrl>
 
 #include "rdnotification.h"
 
@@ -130,6 +131,20 @@ bool RDNotification::read(const QString &str)
 	  notify_id=QVariant(args[3].toInt());
 	  break;
 
+	case RDNotification::GroupType:
+	case RDNotification::ServiceType:
+	case RDNotification::SchedCodeType:
+	case RDNotification::EventType:
+	case RDNotification::ClockType:
+	case RDNotification::GridType:
+	case RDNotification::StationType:
+	  notify_id=QVariant(QUrl::fromPercentEncoding(args[3].toUtf8()));
+	  break;
+
+	case RDNotification::SystemType:
+	  notify_id=QVariant(args[3].toUInt());
+	  break;
+
 	case RDNotification::NullType:
 	case RDNotification::LastType:
 	  break;
@@ -192,6 +207,23 @@ QString RDNotification::write() const
   case RDNotification::PanelButtonType:
   case RDNotification::ExtendedPanelButtonType:
     ret+=QString::asprintf("%d",notify_id.toInt());
+    break;
+
+  case RDNotification::GroupType:
+  case RDNotification::ServiceType:
+  case RDNotification::SchedCodeType:
+  case RDNotification::EventType:
+  case RDNotification::ClockType:
+  case RDNotification::GridType:
+  case RDNotification::StationType:
+    //
+    // Names may contain spaces, so they are percent-encoded
+    //
+    ret+=QString::fromUtf8(QUrl::toPercentEncoding(notify_id.toString()));
+    break;
+
+  case RDNotification::SystemType:
+    ret+="0";
     break;
 
   case RDNotification::NullType:
@@ -269,6 +301,38 @@ QString RDNotification::typeString(RDNotification::Type type)
 
   case RDNotification::ExtendedPanelButtonType:
     ret="EXTENDED_PANEL_BUTTON";
+    break;
+
+  case RDNotification::GroupType:
+    ret="GROUP";
+    break;
+
+  case RDNotification::ServiceType:
+    ret="SERVICE";
+    break;
+
+  case RDNotification::SchedCodeType:
+    ret="SCHED_CODE";
+    break;
+
+  case RDNotification::EventType:
+    ret="EVENT";
+    break;
+
+  case RDNotification::ClockType:
+    ret="CLOCK";
+    break;
+
+  case RDNotification::GridType:
+    ret="GRID";
+    break;
+
+  case RDNotification::StationType:
+    ret="STATION";
+    break;
+
+  case RDNotification::SystemType:
+    ret="SYSTEM";
     break;
 
   case RDNotification::NullType:

@@ -436,6 +436,303 @@
     </table>
   </sect2>
 
+  <para>
+    The id of a GROUP, SERVICE, SCHED_CODE, EVENT, CLOCK, GRID or STATION
+    notification is the object's name, percent-encoded as in RFC 3986, as
+    such names may contain spaces. Deleting or renaming one of these
+    objects also changes the objects that refer to it (for example, the
+    lines of the clocks that use a deleted event), for which no separate
+    notification is sent: a receiver should reread whatever depends on it.
+  </para>
+
+  <sect2 xml:id="sect.notifications.object_types.groups">
+    <title>Groups</title>
+    <para>
+      Sent by rdadmin(1) when a group is added, edited, renamed, merged or deleted. A rename is sent as a DELETE of the old name followed by an ADD of the new one; a merge as a DELETE of the old name followed by a MODIFY of the group it was merged into.
+    </para>
+    <table xml:id="table.notifications.types.groups" frame="all" pgwide="0">
+      <title>Groups Fields</title>
+      <tgroup cols="2" align="left" colsep="1" rowsep="1">
+	<colspec colname="Field" colwidth="2.0*"/>
+	<colspec colname="Value" colwidth="2.0*"/>
+	<tbody>
+	  <row>
+	    <entry>Field</entry>
+	    <entry>Value</entry>
+	  </row>
+	  <row>
+	    <entry>Database Field</entry>
+	    <entry>GROUPS.NAME</entry>
+	  </row>
+	  <row>
+	    <entry>Type</entry>
+	    <entry>GROUP</entry>
+	  </row>
+	  <row>
+	    <entry>Id Data Type</entry>
+	    <entry>String</entry>
+	  </row>
+	  <row>
+	    <entry>RDNotification::Type Value</entry>
+	    <entry>RDNotification::GroupType [10]</entry>
+	  </row>
+	</tbody>
+      </tgroup>
+    </table>
+  </sect2>
+
+  <sect2 xml:id="sect.notifications.object_types.services">
+    <title>Services</title>
+    <para>
+      Sent by rdadmin(1) when a service is added, edited or deleted. A MODIFY is sent whenever the Edit Service dialog closes, as its sub-dialogs save on their own.
+    </para>
+    <table xml:id="table.notifications.types.services" frame="all" pgwide="0">
+      <title>Services Fields</title>
+      <tgroup cols="2" align="left" colsep="1" rowsep="1">
+	<colspec colname="Field" colwidth="2.0*"/>
+	<colspec colname="Value" colwidth="2.0*"/>
+	<tbody>
+	  <row>
+	    <entry>Field</entry>
+	    <entry>Value</entry>
+	  </row>
+	  <row>
+	    <entry>Database Field</entry>
+	    <entry>SERVICES.NAME</entry>
+	  </row>
+	  <row>
+	    <entry>Type</entry>
+	    <entry>SERVICE</entry>
+	  </row>
+	  <row>
+	    <entry>Id Data Type</entry>
+	    <entry>String</entry>
+	  </row>
+	  <row>
+	    <entry>RDNotification::Type Value</entry>
+	    <entry>RDNotification::ServiceType [11]</entry>
+	  </row>
+	</tbody>
+      </tgroup>
+    </table>
+  </sect2>
+
+  <sect2 xml:id="sect.notifications.object_types.sched_codes">
+    <title>Scheduler Codes</title>
+    <para>
+      Sent by rdadmin(1) when a scheduler code is added, edited or deleted.
+    </para>
+    <table xml:id="table.notifications.types.sched_codes" frame="all" pgwide="0">
+      <title>Scheduler Codes Fields</title>
+      <tgroup cols="2" align="left" colsep="1" rowsep="1">
+	<colspec colname="Field" colwidth="2.0*"/>
+	<colspec colname="Value" colwidth="2.0*"/>
+	<tbody>
+	  <row>
+	    <entry>Field</entry>
+	    <entry>Value</entry>
+	  </row>
+	  <row>
+	    <entry>Database Field</entry>
+	    <entry>SCHED_CODES.CODE</entry>
+	  </row>
+	  <row>
+	    <entry>Type</entry>
+	    <entry>SCHED_CODE</entry>
+	  </row>
+	  <row>
+	    <entry>Id Data Type</entry>
+	    <entry>String</entry>
+	  </row>
+	  <row>
+	    <entry>RDNotification::Type Value</entry>
+	    <entry>RDNotification::SchedCodeType [12]</entry>
+	  </row>
+	</tbody>
+      </tgroup>
+    </table>
+  </sect2>
+
+  <sect2 xml:id="sect.notifications.object_types.events">
+    <title>Log Manager Events</title>
+    <para>
+      Sent by rdlogmanager(1) when an event is added, saved (including Save As), renamed or deleted, or its service associations are changed. A rename is sent as a DELETE of the old name followed by an ADD of the new one.
+    </para>
+    <table xml:id="table.notifications.types.events" frame="all" pgwide="0">
+      <title>Log Manager Events Fields</title>
+      <tgroup cols="2" align="left" colsep="1" rowsep="1">
+	<colspec colname="Field" colwidth="2.0*"/>
+	<colspec colname="Value" colwidth="2.0*"/>
+	<tbody>
+	  <row>
+	    <entry>Field</entry>
+	    <entry>Value</entry>
+	  </row>
+	  <row>
+	    <entry>Database Field</entry>
+	    <entry>EVENTS.NAME</entry>
+	  </row>
+	  <row>
+	    <entry>Type</entry>
+	    <entry>EVENT</entry>
+	  </row>
+	  <row>
+	    <entry>Id Data Type</entry>
+	    <entry>String</entry>
+	  </row>
+	  <row>
+	    <entry>RDNotification::Type Value</entry>
+	    <entry>RDNotification::EventType [13]</entry>
+	  </row>
+	</tbody>
+      </tgroup>
+    </table>
+  </sect2>
+
+  <sect2 xml:id="sect.notifications.object_types.clocks">
+    <title>Log Manager Clocks</title>
+    <para>
+      Sent by rdlogmanager(1) when a clock is added, saved (including Save As and its scheduler rules), renamed or deleted, or its service associations are changed. A rename is sent as a DELETE of the old name followed by an ADD of the new one.
+    </para>
+    <table xml:id="table.notifications.types.clocks" frame="all" pgwide="0">
+      <title>Log Manager Clocks Fields</title>
+      <tgroup cols="2" align="left" colsep="1" rowsep="1">
+	<colspec colname="Field" colwidth="2.0*"/>
+	<colspec colname="Value" colwidth="2.0*"/>
+	<tbody>
+	  <row>
+	    <entry>Field</entry>
+	    <entry>Value</entry>
+	  </row>
+	  <row>
+	    <entry>Database Field</entry>
+	    <entry>CLOCKS.NAME</entry>
+	  </row>
+	  <row>
+	    <entry>Type</entry>
+	    <entry>CLOCK</entry>
+	  </row>
+	  <row>
+	    <entry>Id Data Type</entry>
+	    <entry>String</entry>
+	  </row>
+	  <row>
+	    <entry>RDNotification::Type Value</entry>
+	    <entry>RDNotification::ClockType [14]</entry>
+	  </row>
+	</tbody>
+      </tgroup>
+    </table>
+  </sect2>
+
+  <sect2 xml:id="sect.notifications.object_types.grids">
+    <title>Log Manager Grids</title>
+    <para>
+      Sent by rdlogmanager(1) when a clock is assigned to or cleared from an hour of a service's grid. The id is the name of the service.
+    </para>
+    <table xml:id="table.notifications.types.grids" frame="all" pgwide="0">
+      <title>Log Manager Grids Fields</title>
+      <tgroup cols="2" align="left" colsep="1" rowsep="1">
+	<colspec colname="Field" colwidth="2.0*"/>
+	<colspec colname="Value" colwidth="2.0*"/>
+	<tbody>
+	  <row>
+	    <entry>Field</entry>
+	    <entry>Value</entry>
+	  </row>
+	  <row>
+	    <entry>Database Field</entry>
+	    <entry>SERVICE_CLOCKS.SERVICE_NAME</entry>
+	  </row>
+	  <row>
+	    <entry>Type</entry>
+	    <entry>GRID</entry>
+	  </row>
+	  <row>
+	    <entry>Id Data Type</entry>
+	    <entry>String</entry>
+	  </row>
+	  <row>
+	    <entry>RDNotification::Type Value</entry>
+	    <entry>RDNotification::GridType [15]</entry>
+	  </row>
+	</tbody>
+      </tgroup>
+    </table>
+  </sect2>
+
+  <sect2 xml:id="sect.notifications.object_types.stations">
+    <title>Hosts</title>
+    <para>
+      Sent by rdadmin(1) when a host is added or deleted, and whenever the Edit Host dialog closes, as its sub-dialogs (RDAirPlay, RDPanel, audio ports, switchers, mix-minus outputs and the others) save on their own.
+    </para>
+    <table xml:id="table.notifications.types.stations" frame="all" pgwide="0">
+      <title>Hosts Fields</title>
+      <tgroup cols="2" align="left" colsep="1" rowsep="1">
+	<colspec colname="Field" colwidth="2.0*"/>
+	<colspec colname="Value" colwidth="2.0*"/>
+	<tbody>
+	  <row>
+	    <entry>Field</entry>
+	    <entry>Value</entry>
+	  </row>
+	  <row>
+	    <entry>Database Field</entry>
+	    <entry>STATIONS.NAME</entry>
+	  </row>
+	  <row>
+	    <entry>Type</entry>
+	    <entry>STATION</entry>
+	  </row>
+	  <row>
+	    <entry>Id Data Type</entry>
+	    <entry>String</entry>
+	  </row>
+	  <row>
+	    <entry>RDNotification::Type Value</entry>
+	    <entry>RDNotification::StationType [16]</entry>
+	  </row>
+	</tbody>
+      </tgroup>
+    </table>
+  </sect2>
+
+  <sect2 xml:id="sect.notifications.object_types.system">
+    <title>System-Wide Settings</title>
+    <para>
+      Sent by rdadmin(1) whenever the System-Wide Settings dialog closes.
+    </para>
+    <table xml:id="table.notifications.types.system" frame="all" pgwide="0">
+      <title>System-Wide Settings Fields</title>
+      <tgroup cols="2" align="left" colsep="1" rowsep="1">
+	<colspec colname="Field" colwidth="2.0*"/>
+	<colspec colname="Value" colwidth="2.0*"/>
+	<tbody>
+	  <row>
+	    <entry>Field</entry>
+	    <entry>Value</entry>
+	  </row>
+	  <row>
+	    <entry>Database Field</entry>
+	    <entry>SYSTEM</entry>
+	  </row>
+	  <row>
+	    <entry>Type</entry>
+	    <entry>SYSTEM</entry>
+	  </row>
+	  <row>
+	    <entry>Id Data Type</entry>
+	    <entry>Unsigned Integer (always 0)</entry>
+	  </row>
+	  <row>
+	    <entry>RDNotification::Type Value</entry>
+	    <entry>RDNotification::SystemType [17]</entry>
+	  </row>
+	</tbody>
+      </tgroup>
+    </table>
+  </sect2>
+
 </sect1>
 
 <sect1 xml:id="sect.rdcatch_messages">

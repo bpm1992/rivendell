@@ -20,6 +20,7 @@
 
 #include <QMessageBox>
 
+#include <rdapplication.h>
 #include <rdconf.h>
 #include <rdescape_string.h>
 
@@ -209,6 +210,8 @@ void ListEvents::addData()
     sql=QString("delete from `EVENTS` where ")+
       "`NAME`='"+RDEscapeString(logname)+"'";
     RDSqlQuery::apply(sql);
+    rda->ripc()->sendNotification(RDNotification::EventType,
+				  RDNotification::DeleteAction,logname);
     return;
   }
   else {
@@ -237,6 +240,8 @@ void ListEvents::addData()
 	"`SERVICE_NAME`='"+RDEscapeString(edit_filter_box->currentText())+"'";
       RDSqlQuery::apply(sql);
     }
+    rda->ripc()->sendNotification(RDNotification::EventType,
+				  RDNotification::AddAction,logname);
     QModelIndex row=edit_events_model->addEvent(logname);
     if(row.isValid()) {
       edit_events_view->selectRow(row.row());
@@ -307,8 +312,11 @@ void ListEvents::deleteData()
       return;
     }
   }
-  DeleteEvent(edit_events_model->eventName(rows.first()));
+  QString event_name=edit_events_model->eventName(rows.first());
+  DeleteEvent(event_name);
   edit_events_model->removeEvent(rows.first());
+  rda->ripc()->sendNotification(RDNotification::EventType,
+				RDNotification::DeleteAction,event_name);
 }
 
 
@@ -363,6 +371,11 @@ void ListEvents::renameData()
     "`NAME`='"+RDEscapeString(new_name)+"' where "+
     "`NAME`='"+RDEscapeString(old_name)+"'";
   RDSqlQuery::apply(sql);
+
+  rda->ripc()->sendNotification(RDNotification::EventType,
+				RDNotification::DeleteAction,old_name);
+  rda->ripc()->sendNotification(RDNotification::EventType,
+				RDNotification::AddAction,new_name);
 
   edit_events_model->removeEvent(old_name);
   QModelIndex row=edit_events_model->addEvent(new_name);

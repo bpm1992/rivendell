@@ -122,6 +122,8 @@ void ListSchedCodes::addData()
 
   if(list_add_schedcode_dialog->exec(&scode)&&
      list_edit_schedcode_dialog->exec(scode)) {
+    rda->ripc()->sendNotification(RDNotification::SchedCodeType,
+				  RDNotification::AddAction,scode);
     QModelIndex index=list_schedcodes_model->addSchedCode(scode);
     if(index.isValid()) {
       list_schedcodes_view->selectRow(index.row());
@@ -149,6 +151,9 @@ void ListSchedCodes::editData()
   if(list_edit_schedcode_dialog->
      exec(list_schedcodes_model->schedCode(rows.first()))) {
     list_schedcodes_model->refresh(rows.first());
+    rda->ripc()->sendNotification(RDNotification::SchedCodeType,
+				  RDNotification::ModifyAction,
+				  list_schedcodes_model->schedCode(rows.first()));
   }
 }
 
@@ -186,6 +191,8 @@ void ListSchedCodes::deleteData()
     "`CODE`='"+RDEscapeString(codename)+"'";
   RDSqlQuery::apply(sql);
   list_schedcodes_model->removeSchedCode(rows.first());
+  rda->ripc()->sendNotification(RDNotification::SchedCodeType,
+				RDNotification::DeleteAction,codename);
 }
 
 

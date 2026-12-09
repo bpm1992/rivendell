@@ -136,6 +136,8 @@ void ListGroups::addData()
     return;
   }
   delete add_group;
+  rda->ripc()->sendNotification(RDNotification::GroupType,
+				RDNotification::AddAction,grpname);
   QModelIndex index=list_groups_model->addGroup(grpname);
   if(index.isValid()) {
     list_groups_view->selectRow(index.row());
@@ -154,6 +156,9 @@ void ListGroups::editData()
     new EditGroup(list_groups_model->groupName(rows.first()),this);
   if(edit_group->exec()) {
     list_groups_model->refresh(rows.first());
+    rda->ripc()->sendNotification(RDNotification::GroupType,
+				  RDNotification::ModifyAction,
+				  list_groups_model->groupName(rows.first()));
   }
   delete edit_group;
   edit_group=NULL;
@@ -174,6 +179,10 @@ void ListGroups::renameData()
   RenameGroup *rename_group=new RenameGroup(grpname,this);
   switch((RenameGroup::Result)rename_group->exec(&newgrpname)) {
   case RenameGroup::Renamed:
+    rda->ripc()->sendNotification(RDNotification::GroupType,
+				  RDNotification::DeleteAction,grpname);
+    rda->ripc()->sendNotification(RDNotification::GroupType,
+				  RDNotification::AddAction,newgrpname);
     index=list_groups_model->renameGroup(grpname,newgrpname);
     if(index.isValid()) {
       list_groups_view->selectRow(index.row());
@@ -181,6 +190,10 @@ void ListGroups::renameData()
     break;
 
   case RenameGroup::Merged:
+    rda->ripc()->sendNotification(RDNotification::GroupType,
+				  RDNotification::DeleteAction,grpname);
+    rda->ripc()->sendNotification(RDNotification::GroupType,
+				  RDNotification::ModifyAction,newgrpname);
     list_groups_model->removeGroup(grpname);
     index=list_groups_model->indexOf(newgrpname);
     if(index.isValid()) {
@@ -252,6 +265,8 @@ void ListGroups::deleteData()
   }
 
   list_groups_model->removeGroup(grpname);
+  rda->ripc()->sendNotification(RDNotification::GroupType,
+				RDNotification::DeleteAction,grpname);
 }
 
 

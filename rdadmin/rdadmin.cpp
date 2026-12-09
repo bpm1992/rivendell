@@ -350,6 +350,8 @@ void MainWidget::systemSettingsData()
   EditSystem *edit_system=new EditSystem(this);
   edit_system->exec();
   delete edit_system;
+  rda->ripc()->sendNotification(RDNotification::SystemType,
+				RDNotification::ModifyAction,0);
 }
 
 

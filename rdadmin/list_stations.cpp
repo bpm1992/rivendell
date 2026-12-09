@@ -115,6 +115,8 @@ void ListStations::addData()
 
   AddStation *d=new AddStation(&hostname,this);
   if(d->exec()) {
+    rda->ripc()->sendNotification(RDNotification::StationType,
+				  RDNotification::AddAction,hostname);
     QModelIndex row=list_stations_model->addStation(hostname);
     if(row.isValid()) {
       list_stations_view->selectRow(row.row());
@@ -141,6 +143,13 @@ void ListStations::editData()
     list_stations_model->refresh(rows.first());
   }
   delete d;
+
+  //
+  // The host's sub-dialogs save on their own, so notify even on Cancel
+  //
+  rda->ripc()->sendNotification(RDNotification::StationType,
+				RDNotification::ModifyAction,
+				list_stations_model->stationName(rows.first()));
 }
 
 
@@ -159,6 +168,8 @@ void ListStations::deleteData()
      QMessageBox::Yes) {
     RDStation::remove(hostname);
     list_stations_model->removeStation(hostname);
+    rda->ripc()->sendNotification(RDNotification::StationType,
+				  RDNotification::DeleteAction,hostname);
   }
 }
 
