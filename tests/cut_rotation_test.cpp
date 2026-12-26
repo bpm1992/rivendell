@@ -283,6 +283,69 @@ static void TestExpiredDateRange()
   g_tests_run++;
 }
 
+static void ExpectOneCut(unsigned cart,const RDCutData &cut,const QString &expected)
+{
+  RDCutCache cache;
+  QVector<RDCutData> cuts;
+
+  cuts << cut;
+  RDCutCacheTestHelper::Inject(&cache,cart,cuts);
+  RegisterCuts(cuts);
+  DumpCuts(cuts);
+  QString pick=cache.selectCut(cart,RDCart::Sequence,false,kTestTime);
+  printf("  selected=%s\n",pick.toUtf8().constData());
+  ExpectEq(QStringLiteral("One-sided limit %1").arg(cut.cut_name),
+           expected,pick);
+}
+
+static void TestOneSidedLimits()
+{
+  QDateTime now=QDateTime::currentDateTime();
+
+  Announce("OneSidedLimits");
+
+  //
+  // Each limit applies on its own: a cut with only an end stops at it,
+  // and a cut with only a start plays from it on.
+  //
+  RDCutData base; base.length=100;
+  base.mon=base.tue=base.wed=base.thu=base.fri=base.sat=base.sun=true;
+
+  RDCutData ended=base; ended.cut_name="000650_001";
+  ended.end_datetime=now.addDays(-1);
+  ExpectOneCut(650,ended,"");
+
+  RDCutData open_end=base; open_end.cut_name="000651_001";
+  open_end.end_datetime=now.addDays(1);
+  ExpectOneCut(651,open_end,"000651_001");
+
+  RDCutData not_started=base; not_started.cut_name="000652_001";
+  not_started.start_datetime=now.addDays(1);
+  ExpectOneCut(652,not_started,"");
+
+  RDCutData started=base; started.cut_name="000653_001";
+  started.start_datetime=now.addDays(-1);
+  ExpectOneCut(653,started,"000653_001");
+
+  RDCutData day_over=base; day_over.cut_name="000654_001";
+  day_over.end_daypart=QTime(9,0,0);
+  ExpectOneCut(654,day_over,"");
+
+  RDCutData day_open=base; day_open.cut_name="000655_001";
+  day_open.end_daypart=QTime(11,0,0);
+  ExpectOneCut(655,day_open,"000655_001");
+
+  RDCutData day_not_yet=base; day_not_yet.cut_name="000656_001";
+  day_not_yet.start_daypart=QTime(11,0,0);
+  ExpectOneCut(656,day_not_yet,"");
+
+  RDCutData day_started=base; day_started.cut_name="000657_001";
+  day_started.start_daypart=QTime(9,0,0);
+  ExpectOneCut(657,day_started,"000657_001");
+
+  g_tests_run++;
+}
+
 static void TestDayOfWeekSelection()
 {
   RDCutCache cache;
@@ -544,6 +607,7 @@ int main(int argc,char *argv[])
   TestEvergreenFallback();
   TestDaypartPick();
   TestExpiredDateRange();
+  TestOneSidedLimits();
   TestDayOfWeekSelection();
 
   printf("Summary: tests=%d cuts_examined=%d\n",g_tests_run,g_cuts_seen);

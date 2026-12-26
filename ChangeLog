@@ -25327,3 +25327,13 @@
 	changed, and when an hour of a grid is changed.
 	* Documented the new notification types in 'docs/apis/notification.xml'.
 	* Incremented the package version to 4.5.1.
+2026-12-26 Brian McGlynn <bmcglynn@geneseemedia.net>
+	* Fixed 'RDCart::selectCut()' treating a cut with an end date but no
+	start date as always valid, so rdairplay(1) could play it after its
+	end date, and never picking a cut with a start date but no end
+	date. Each date and daypart limit is now checked on its own, as
+	'RDCut::isValid()' already did.
+	* Fixed the log cut cache ('RDCutCache::selectCut()') never picking a
+	cut with a start daypart but no end daypart, and ignoring the end
+	daypart of a cut with no start daypart.
+	* Incremented the package version to 4.5.2.

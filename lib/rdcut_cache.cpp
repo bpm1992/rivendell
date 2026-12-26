@@ -331,10 +331,11 @@ QString RDCutCache::selectCut(unsigned cart_number, RDCart::PlayOrder play_order
       continue;
     }
 
-    if(cut.start_daypart.isValid()) {
-      if((time<cut.start_daypart)||(time>cut.end_daypart)) {
-        continue;
-      }
+    if(cut.start_daypart.isValid() && (time<cut.start_daypart)) {
+      continue;
+    }
+    if(cut.end_daypart.isValid() && (time>cut.end_daypart)) {
+      continue;
     }
 
     valid_indices.push_back(i);

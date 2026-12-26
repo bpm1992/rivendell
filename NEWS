@@ -1,6 +1,24 @@
 The NEWS file for the Rivendell package.
 
 -------------------------------------------------------------------------------
+v4.5.2 -- 26 December 2026
+
+Changes:
+   Cut Air Dates. A cut with an end date but no start date no longer
+   plays after its end date, and a cut with a start date but no end
+   date now plays from its start date on. Start and end dayparts are
+   likewise checked each on their own.
+
+   Various bug fixes. See the ChangeLog.
+
+Database Update:
+   This version of Rivendell uses database schema version 378, and will
+   automatically upgrade any earlier versions. To see the current schema
+   version prior to upgrade, do 'sudo rddbmgr'.
+
+   Be sure to run 'rddbmgr --modify' (as root) immediately after upgrading
+   to allow any necessary changes to the database schema to be applied.
+-------------------------------------------------------------------------------
 v4.5.1 -- 9 December 2026
 
 Changes:

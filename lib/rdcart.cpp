@@ -390,13 +390,20 @@ bool RDCart::selectCut(QString *cut,const QTime &time,
       "`LOCAL_COUNTER`,"+       // 03
       "`LAST_PLAY_DATETIME`,"+  // 04
       "`END_DATETIME` "+        // 05
-      "from `CUTS`  where ("+
-      "((`START_DATETIME`<='"+datetime_str+"')&&"+
-      "(`END_DATETIME`>='"+datetime_str+"'))||"+
-      "(`START_DATETIME` is null))&&"+
-      "(((`START_DAYPART`<='"+time_str+"')&&"+
-      "(`END_DAYPART`>='"+time_str+"')||"+
-      "`START_DAYPART` is null))&&"+
+      "from `CUTS`  where "+
+      //
+      // Each limit is checked on its own, as RDCut::isValid() and
+      // RDCutCache::selectCut() do: a cut with only an end date stops
+      // at it, and a cut with only a start date plays from it on.
+      //
+      "((`START_DATETIME` is null)||"+
+      "(`START_DATETIME`<='"+datetime_str+"'))&&"+
+      "((`END_DATETIME` is null)||"+
+      "(`END_DATETIME`>='"+datetime_str+"'))&&"+
+      "((`START_DAYPART` is null)||"+
+      "(`START_DAYPART`<='"+time_str+"'))&&"+
+      "((`END_DAYPART` is null)||"+
+      "(`END_DAYPART`>='"+time_str+"'))&&"+
       "("+RDGetShortDayNameEN(current_date.dayOfWeek()).toUpper()+"='Y')&&"+
       QString::asprintf("(`CART_NUMBER`=%u)&&(`EVERGREEN`='N')&&",cart_number)+
       "(`LENGTH`>0)";
